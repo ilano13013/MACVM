@@ -1,0 +1,5 @@
+audit-report.json
+*.qcow2
+*.img
+*.dmg
+*.iso
