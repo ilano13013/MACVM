@@ -8,6 +8,12 @@ Aucun cloud, compte, abonnement ou service tiers.
 1. Double-cliquez sur `Install-VirtualMac.cmd`. Le script analyse le PC, puis demande votre accord avant
    chaque installation : Node.js, Python et QEMU (par winget), composants du projet, accélération WHPX.
 2. Double-cliquez sur `Start-VirtualMac.cmd`. Le navigateur s'ouvre sur votre lien d'accès personnel.
+
+**Sans droits administrateur ?** Si l'installation demande un mot de passe administrateur que vous n'avez pas,
+double-cliquez plutôt sur `Install-VirtualMac-SansAdmin.cmd`. Node.js, Python et QEMU sont alors installés dans
+votre dossier utilisateur (par [Scoop](https://scoop.sh)), sans jamais demander l'administrateur. Seule
+l'accélération WHPX reste indisponible ainsi : les machines fonctionnent, mais lentement. Une personne
+administratrice peut l'activer plus tard (voir la fin du script).
 3. Page **Images** : importez un système (ISO ou disque). Page **Machines** : créez la machine et démarrez-la.
 
 Pour quitter, faites Ctrl+C dans la fenêtre de VirtualMac : les machines s'éteignent proprement. Fermer la fenêtre
