@@ -36,7 +36,9 @@ if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
     Write-Host 'Il va être téléchargé depuis https://get.scoop.sh (site officiel de Scoop).'
     if (-not (Confirm-Step 'Installer Scoop ?')) { throw 'Scoop est nécessaire pour cette voie. Installation interrompue.' }
     # ExecutionPolicy au niveau utilisateur seulement : aucun réglage de la machine n'est touché.
-    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
+    # Sans effet si une stratégie de groupe l'impose déjà : le script tourne de toute façon en Bypass.
+    try { Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force -ErrorAction Stop }
+    catch { Write-Host 'Stratégie d''exécution gérée par votre organisation : on continue sans la modifier.' -ForegroundColor Yellow }
     Invoke-Expression (Invoke-RestMethod -Uri 'https://get.scoop.sh')
     Update-Path
     if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) { throw 'Scoop est introuvable après installation. Fermez la fenêtre, rouvrez-en une et relancez ce script.' }
