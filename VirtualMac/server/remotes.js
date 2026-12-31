@@ -122,8 +122,9 @@ export class RemoteManager {
   async connect(id) {
     const r = this.get(id);
     const live = this.#live.get(id);
-    if (live?.state === 'connected') return { path: `/vnc/${live.token}` };
+    if (live?.state === 'connected' && this.#bridge.has(live.token)) return { path: `/vnc/${live.token}` };
     if (live?.state === 'connecting') throw new UserError('Connexion déjà en cours.', 409);
+    if (live) this.disconnect(id);
     const ssh = tools.ssh();
     if (!ssh) throw new UserError('Client OpenSSH introuvable.', 503);
     const entry = { state: 'connecting', error: null };

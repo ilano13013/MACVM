@@ -303,7 +303,12 @@ export class VmManager {
 
   async console(id) {
     const vm = this.#running(id);
-    vm.token ??= await this.#bridge.open('127.0.0.1', vm.vncPort);
+    if (!this.#bridge.has(vm.token)) {
+      // Une seule ouverture à la fois, même si deux onglets la demandent ensemble.
+      vm.opening ??= this.#bridge.open('127.0.0.1', vm.vncPort).then((t) => { vm.token = t; }).finally(() => { vm.opening = null; });
+      await vm.opening;
+      if (!vm.qmp) { this.#bridge.close(vm.token); vm.token = null; throw new UserError('La machine vient de s\'arrêter.', 409); }
+    }
     return { path: `/vnc/${vm.token}`, password: vm.password };
   }
 

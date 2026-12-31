@@ -49,6 +49,9 @@ export class ConsoleBridge {
     return token;
   }
 
+  /** Faux après un redémarrage de websockify : il faut alors un nouveau jeton. */
+  has(token) { return this.#tokens.has(token); }
+
   close(token) {
     if (this.#tokens.delete(token)) this.#proc?.child.stdin.write(`del ${token}\n`);
   }

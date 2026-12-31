@@ -53,6 +53,14 @@ test('une machine démarre et son écran est accessible par websockify', async (
 
   const { body } = await s.call('POST', `/api/vms/${vmId}/console`);
   assert.equal(body.password.length, 8);
+  if (process.platform === 'linux') {
+    execFileSync('pkill', ['-P', String(s.child.pid), '-f', 'websockify_bridge']);
+    await new Promise((r) => { setTimeout(r, 300); });
+    const [a, b] = await Promise.all([1, 2].map(() => s.call('POST', `/api/vms/${vmId}/console`)));
+    assert.equal(a.body.path, b.body.path);
+    assert.notEqual(a.body.path, body.path, 'nouveau jeton après une panne de websockify');
+    body.path = a.body.path;
+  }
   assert.match(await firstMessage(s, body.path), /^RFB 003\.008/);
   await assert.rejects(firstMessage(s, body.path, { origin: 'http://pirate.example' }));
   await assert.rejects(firstMessage(s, body.path, { cookie: '' }));
