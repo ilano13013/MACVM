@@ -1,7 +1,7 @@
 # VM macOS locale : architecture proposée
 
-État : **phase 1**. Rien n'est installé. Les scripts des phases 2 à 4 n'existent pas encore :
-ils dépendent de l'audit et de la décision sur la licence.
+> Ce document est la proposition initiale. La plateforme réalisée se trouve dans [`VirtualMac`](../../VirtualMac/README.md) ;
+> elle réutilise le script d'audit de ce dossier.
 
 ## 1. Lancer l'audit
 

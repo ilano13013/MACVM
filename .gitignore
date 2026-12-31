@@ -3,3 +3,8 @@ audit-report.json
 *.img
 *.dmg
 *.iso
+node_modules/
+.venv/
+/VirtualMac/dist/
+/VirtualMac/data/
+__pycache__/
