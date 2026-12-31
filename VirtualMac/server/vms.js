@@ -30,7 +30,10 @@ export async function convertDisk(src, format, dest, { compress = false, onProgr
   await requireSpace(path.dirname(dest), info['actual-size'] ?? fs.statSync(src).size);
   const tmp = `${dest}.tmp`;
   try {
-    await run(tools.qemuImg(), ['convert', '-p', ...(compress ? ['-c'] : []), '-f', format, '-O', 'qcow2', src, tmp], { onStdout: percent(onProgress) });
+    const convert = (...options) => run(tools.qemuImg(), ['convert', '-p', '-W', '-m', '8', ...options, '-f', format, '-O', 'qcow2', src, tmp], { onStdout: percent(onProgress) });
+    if (!compress) await convert();
+    // zstd est environ dix fois plus rapide, mais absent de certaines compilations de QEMU.
+    else await convert('-c', '-o', 'compression_type=zstd').catch((e) => { if (/zstd|compression/i.test(e.message)) return convert('-c'); throw e; });
     await run(tools.qemuImg(), ['check', '-f', 'qcow2', tmp]);
     await fs.promises.rename(tmp, dest);
   } finally { await fs.promises.rm(tmp, { force: true, maxRetries: 5 }); }

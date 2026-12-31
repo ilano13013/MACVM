@@ -51,6 +51,7 @@ Node.js ── session, contrôle d'hôte et d'origine
 ## Limites
 
 - Pas d'accélération 3D, de son, de presse-papiers partagé ni d'USB physique.
+- « Adapter la résolution de l'invité » n'agit que si le bureau invité le gère ; sinon l'image reste ajustée à la fenêtre.
 - Windows 11 invité exige un TPM et Secure Boot, qui ne sont pas fournis.
 - WHPX n'a pas pu être testé pendant le développement (voir ci-dessous). Si un invité refuse de démarrer,
   changez « Modèle de processeur » dans sa configuration.
